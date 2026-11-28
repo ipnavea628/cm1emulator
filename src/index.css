@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #070A10;
+    color: #E2E8F0;
+    overscroll-behavior: none;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Precision scientific range sliders */
+input[type='range'].sci-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 24px;
+}
+
+input[type='range'].sci-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #333842;
+}
+
+input[type='range'].sci-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: #0078D4;
+  border: 1px solid #93C5FD;
+  margin-top: -5px;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type='range'].sci-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #2B88D8;
+}
+
+input[type='range'].sci-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #333842;
+}
+
+input[type='range'].sci-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: #0078D4;
+  border: 1px solid #93C5FD;
+}
+
+/* Thin subtle scrollbars for drawers */
+.sci-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.sci-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sci-scroll::-webkit-scrollbar-thumb {
+  background: #383D47;
+  border-radius: 3px;
+}
+.sci-scroll::-webkit-scrollbar-thumb:hover {
+  background: #525866;
+}
